@@ -449,7 +449,7 @@ ggplot(
 Let's make a prediction grid of our environmental data across all
 dist_from_shore sampling spots (1, 20, 40, 60, 80, and 100 m from shore)
 
-```{r}
+```{r predictions}
 prediction_grid <- fieldavg |>
   dplyr::group_by(site, date, seagrass) |>
   dplyr::group_modify(\(data, key) {
@@ -494,8 +494,8 @@ prediction_grid <- fieldavg |>
   dplyr::ungroup()
 ```
 
-```{r metadatajoin}
-metadatajoin <- metadata |> 
+```{r metadatapred}
+metadatapred <- metadata |> 
   left_join(prediction_grid, by = join_by(site, date, seagrass, dist_from_shore))
 ```
 
@@ -520,14 +520,15 @@ So we have fastq files for 59 out of the 60 samples...
 
 # 6 Generate checksums
 
-Generate md5 for each fastq.gz and save it in the data directory
+Generate md5 for each fastq.gz and save it
 
 ```{r md5sum, engine='bash'}
-
 for file in ../input/fastq/*.fastq.gz; do
     md5sum "$file" > "${file}.md5"
 done
 ```
+
+# 7 Join all NCBI metadata
 
 We need to match our fastq.gz filenames with the `metadata$sample-id`.
 
@@ -543,7 +544,7 @@ format that we will need for the NCBI submission.
 
 fastq_lookup <- tibble(
   filepath = list.files(
-    "..input/fastq",
+    "../input/fastq/",
     pattern = "\\.fastq\\.gz$",
     full.names = TRUE
   )
@@ -585,36 +586,17 @@ Now we have `fastq_lookup` which has the sample-id, the fastq filenames
 to the R1 and the R2 `.fastq.gz` files, ad the names of the md5 checksum
 files and the checksum values for each R1 and R2 file.
 
-# 7 Join metadata
-
-We need to add the required NCBI attributes to our metadata file.
-
-```{r addNCBIattributes}
-ncbi-metadata <- metadatajoin |> 
-  mutate(
-    sample_name = sample-id, 
-    organism = `water metagenome`,
-    collection_date = date,
-    env_broad_scale = ``,
-    env_local_scale = ``,
-    env_medium = ``,
-    geo_loc_name = ``,
-    lat_lon = ``,
-    depth = 0
-  )
-```
-
-# Join fastq_lookup to metadata
+# Join fastq_lookup to metadatapred
 
 We can join these filepaths to the metadata and look for which sample-id
 is lacking fastq files!
 
-```{r metadatajoin}
-metadata <- metadata |>
+```{r metadatafastq}
+metadatafastq <- metadatapred |>
   left_join(fastq_lookup, by = "sample-id")
 
-metadata |>
-  filter(is.na(R1) | is.na(R2))
+metadatafastq |>
+  filter(is.na(R1_filename) | is.na(R2_filename))
 ```
 
 ::: callout-note
@@ -622,5 +604,61 @@ OK so sample `8-25-sc-ng3` is missing fastq.gz files. If we can't locate
 the fastq files for this sample we will exclude this sample from the
 analysis.
 :::
+
+We now need to add the required NCBI attributes to our `metadatafastq`
+file.
+
+```{r metadataNCBI}
+metadataNCBI <- metadatafastq |> 
+  rename(
+      sample_name = `sample-id`
+    ) |> 
+  mutate(
+    organism = "water metagenome",
+    collection_date = format(date, 
+                             "%d-%b-%Y"),
+    env_broad_scale = "estuarine biome", 
+    env_local_scale = case_when(
+      seagrass == "grass" ~ "shoreline|eelgrass meadow",
+      seagrass == "none"  ~ "shoreline|bare substrate"),
+    env_medium = "estuarine water",
+    geo_loc_name = case_when(
+      site == "alki" ~ "USA: Puget Sound, Alki Beach",
+      site == "golden_gardens" ~ "USA: Puget Sound, Golden Gardens",
+      site == "smiths_cove" ~ "USA: Puget Sound, Smith's Cove"
+    ),
+    lat_lon = case_when(
+      site == "alki" ~ "47.548 N 122.401 W", 
+      site == "golden_gardens" ~ "47.690 N 122.4040 W",
+      site == "smiths_cove" ~ "47.631 N 122.385 W"
+    ),
+    depth = 0
+  ) |> 
+  select(sample_name, 
+         organism, 
+         collection_date, 
+         env_broad_scale, 
+         env_local_scale,
+         env_medium,
+         geo_loc_name,
+         lat_lon,
+         depth,
+         `barcode-sequence`,
+         seagrass,
+         dist_from_shore,
+         site, 
+         temp, 
+         ph,
+         sal,
+         do,
+         par,
+         ent,
+         R1_filename,
+         R1_checksum_filename,
+         R1_checksum,
+         R2_filename,
+         R2_checksum_filename,
+         R2_checksum)
+```
 
 # 8 FTP File Upload
