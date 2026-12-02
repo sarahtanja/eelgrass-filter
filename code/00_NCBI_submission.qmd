@@ -26,41 +26,80 @@ knitr::opts_chunk$set(
 library(tidyverse)
 ```
 
-# 1 Study Background
+# Study Background
 
 Corinne Klohmann (CK) collected surface eDNA water samples via kayak
 from three sites across Puget Sound: Golden Gardens, Smith's Cove, and
 Alki Beach. At each site, surface water samples were collected over both
 a 100m transect of eelgrass (Zostera marina), and a 100m transect of
-non-eelgrass habitat at 1, 20, 40, 60, 80, and 100m along each transect.
-The aim of this analyses is to compare bacterial community of the
-seawater over eelgrass with non-eelgrass samples. The hypothesis is that
-eelgrass will filter out pathogenic bacteria from the water column, and
-that we will detect less pathogenic bacteria in samples taken from the
-eelgrass-associated transects. This study was conducted by CK in 2020.
+bare substrate at 1, 20, 40, 60, 80, and 100m along each transect. The
+overarching aim of this analysis is to compare bacterial community of
+the seawater over eelgrass with seawater over bare substrate samples.
+The hypothesis is that eelgrass will filter out pathogenic bacteria from
+the water column, and that we will detect less pathogenic bacteria in
+samples taken from the eelgrass-associated transects. This study was
+conducted by CK in 2020.
 
-# 2 NCBI Submission
+# NCBI Submission
 
-### Sequence Read Archive submission SUB16423997
+To archive sequences with the National Center for Biological Information
+(NCBI) we need to create two main datasheets; one that describes the
+samples (biosample attributes), and one that describes the sequences and
+lists out the sequence file names (sra metadata). We then have to
+transfer the actual sequence files (.fasta/.fastq) to NCBI through a
+secure file transfer protocol (sftp).
 
-#### Submission title:
+> Sequence Read Archive submission SUB16423997
 
-> Seasonal changes in pathogenic bacteria around eelgrass (Zostera
-> marina) meadows in Puget Sound, Aug 20 \`26
+# 1 Submitter
 
-#### Sample type:
+# 2 General Info
 
-> MIMARKS Survey related, water - Use for any type of marker gene
-> sequences, eg, 16S, obtained directly fromt he environment, without
-> culturing or identification of the organisms.
+# 3 Project Info
 
-# 3 Biosample required attributes
+- Submission title:
+
+  > **Seasonal changes in pathogenic bacteria around eelgrass (Zostera
+  > marina) meadows in Puget Sound, Aug 20 \`26**
+
+- Submission description:
+
+  > Ocean microbial communities are in constant flux due to physical,
+  > chemical, and biological factors. In the coastal zone, runoff and
+  > other anthropogenic stressors can cause shifts in microbial
+  > community composition and, in some cases, increase harmful pathogens
+  > or microbes of public health concern. In this study, we collected
+  > water samples across three sites in Puget Sound, Washington at sites
+  > where eelgrass (Zostera marina) was present and absent and examined
+  > the spatial and seasonal differences in bacterial communities using
+  > environmental DNA (eDNA).
+
+- Relevance:
+
+  >  Environmental
+
+- Is your project part of an umbrella project which is already
+  registered with NCBI?
+
+  > No
+
+- External links
+
+- Grants
+
+# 4 Biosample Type
+
+Sample type: \> MIMARKS Survey related, water - Use for any type of
+marker gene \> sequences, eg, 16S, obtained directly fromt he
+environment, without \> culturing or identification of the organisms.
+
+# 5 Biosample Attributes
 
 These are the metadata columns that are required for NCBI submission!
 For this study we follow the BioSample Attributes for
 `package MIMARKS: survey, water, version 6.0` .
 
-#### sample_name
+## sample_name
 
 - Our sample names follow the format `mm-dd-YY-[gg/alki/sc]-[g/ng][1-5]`
   , where:
@@ -74,7 +113,7 @@ For this study we follow the BioSample Attributes for
   - 1 = 1m from shore, 2 = 20m from shore, 3 = 40m from shore, 4 = 60m
     from shore, 5 = 80m from shore
 
-#### organism
+## organism
 
 - seawater metagenome
   - These samples were seawater eDNA samples, using the 16S rRNA marker
@@ -84,7 +123,7 @@ For this study we follow the BioSample Attributes for
 > information](https://www.ncbi.nlm.nih.gov/biosample/docs/organism/#:~:text=2%20ABC%2D2021-,Metagenomes%20(Microbiomes),-We%20consider%20any)
 > for why we chose this)
 
-#### collection_date
+## collection_date
 
 > The date on which the sample was collected; date/time ranges are
 > supported by providing two dates from among the supported value
@@ -97,16 +136,16 @@ For this study we follow the BioSample Attributes for
 > 21-Oct-1952/15-Feb-1953, 2015-10-11T17:53:03Z; valid non-ISO dates
 > will be automatically transformed to ISO format
 
-#### env_broad_scale
+## env_broad_scale
 
-- estuarine biome
+- estuarine biome \[ENVO:01000020\]
 
 > Add terms that identify the major environment type(s) where your
 > sample was collected. Recommend subclasses of biome \[ENVO:00000428\].
 > Multiple terms can be separated by one or more pipes e.g.:  mangrove
 > biome \[ENVO:01000181\]\|estuarine biome \[ENVO:01000020\]
 
-#### env_local_scale
+## env_local_scale
 
 - shoreline\|eelgrass meadow
 
@@ -117,7 +156,7 @@ For this study we follow the BioSample Attributes for
 > separated by pipes, e.g.:  shoreline \[ENVO:00000486\]\|intertidal
 > zone \[ENVO:00000316\]
 
-#### env_medium
+## env_medium
 
 - estuarine water
 
@@ -126,7 +165,7 @@ For this study we follow the BioSample Attributes for
 > \[ENVO:00010483\]. Multiple terms can be separated by pipes e.g.:
 > estuarine water \[ENVO:01000301\]\|estuarine mud \[ENVO:00002160\]
 
-#### geo_loc_name
+## geo_loc_name
 
 - USA: Puget Sound, Golden Gardens
 
@@ -141,23 +180,31 @@ For this study we follow the BioSample Attributes for
 > information about the location, eg "Canada: Vancouver" or "Germany:
 > halfway down Zugspitze, Alps"
 
-#### lat_lon
+## lat_lon
+
+We collected samples at three public beaches:
+
+- Golden Gardens Park (122.4040 W, 47.690 N)
+
+- Smith's Cove (122.385 W, 47.631 N)
+
+- Alki Beach (122.401 W, 47.584 N)
 
 - The geographical coordinates of the location where the sample was
-  collected. Specify as degrees latitude and longitude in format
+  collected. Specify as decimal degrees latitude and longitude in format
   "d\[d.dddd\] N\|S d\[dd.dddd\] W\|E", eg, 38.98 N 77.11 W
 
-#### depth
+## depth
 
 - All of these samples were taken at the surface and therefore depth
   will be 0 for all
 
 > Depth is defined as the vertical distance below surface, e.g. for
 > sediment or soil samples depth is measured from sediment or soil
-> surface, respectivly. Depth can be reported as an interval for
+> surface, respectively. Depth can be reported as an interval for
 > subsurface samples.
 
-# 4 Wrangle metadata
+### Wrangle sample metadata
 
 > The goal here is to get all the required NCBI biosample attributes
 > identified above correctly aligned to other pertinent metadata for the
@@ -170,8 +217,7 @@ Now let's checkout the metadata!
   `Metadata_cak.tsv` file was descriptions of the column data types.
 
 ```{r metadata}
-metadata <- read_tsv("../input/metadata/Metadata_cak.tsv") |> 
-  slice(-1)
+metadata <- read_csv("../input/metadata/Metadata_cak.csv")
 
 # make dist from shore a double not a character
 metadata <- metadata |> 
@@ -193,26 +239,29 @@ metadata
 
 We have 60 samples!
 
-Our metadata file has 6 columns:
+Our metadata file now has the following columns:
 
 - sample-id
 
 - barcode-sequence
 
-- seagrass
+- substrate
 
-- month
+- month_no
 
 - site
 
 - dist_from_shore
+
+- date
 
 ::: callout-note
 Q: The sample-id indicates the winter samples were collected December
 2020... were the Summer samples collected earlier that same year in
 August 2020, or later in August 2021?
 
-A: All samples were collected in the year 2020!
+A: All eDNA samples were collected in the year 2020! The parallel
+Enteroccocus samples were taken from February 2020 to January 2021.
 :::
 
 We have 60 water samples across 3 sites (`golden_gardens`, `alki`,
@@ -223,7 +272,7 @@ transects (`none`), at 1, 20, 40, 60, and 80 meters from shore along a
 100m transect.
 
 ```{r metadatacount}
-metadata |> count(site, month_no, seagrass, dist_from_shore)
+metadata |> count(site, month_no, substrate, dist_from_shore)
 ```
 
 We don't have any repeat samples across all of our metadata columns, the
@@ -231,20 +280,13 @@ distance from shore column could be collapsed and interpreted as our
 repeated sampling per site, transect, and date.
 
 ```{r metadatacount2}
-metadata |> count(site, month_no, seagrass)
+metadata |> count(site, month_no, substrate)
 ```
 
 When we group all the samples from the same day and place (and collapse
 the dist-from_shore column ), we have a sample size of 5.
 
-## Join metadata to biosample required attributes
-
-```{r bioattributes}
-metadata <- metadata |> 
-  
-```
-
-## Join metadata to environmental covariates
+### Environmental covariates
 
 The following `fielddata` are environmental conditions (covariates)
 recorded during sampling for Enterococcus that coincided with sampling
@@ -285,14 +327,14 @@ fieldclean <- fielddata |>
       site == "GG" ~ "golden_gardens",
       site == "Disc" ~ "disc"
     ), 
-    seagrass = case_when(
-    grass.nograss == 1 ~ "grass",
-    grass.nograss == 0 ~ "none"
+    substrate = case_when(
+    grass.nograss == 1 ~ "seagrass",
+    grass.nograss == 0 ~ "bare"
   )) |> 
   rename(
       dist_from_shore = dist.from.shore
     ) |> 
-  select(date, month, month_no, site, transect, seagrass, dist_from_shore, temp, ph, sal, par, do, ent_count
+  select(date, month, month_no, site, replicate, substrate, dist_from_shore, temp, ph, sal, par, do, ent_count
     )
 
 fieldclean  
@@ -300,13 +342,13 @@ fieldclean
 
 The field assay counts are data from the *Enterococcus* water samples
 that were collected in the same location and time as the eDNA water
-samples. The *Enterococcus* water samples were collected in triplicate,
-as were their metadata, so we have to average that metadata to get 1 row
-of information for each eDNA water sample.
+samples. The *Enterococcus* water samples were collected in triplicate
+(three replicates), as were their metadata, so we have to average that
+metadata to get 1 row of information for each eDNA water sample.
 
 ```{r fieldavg}
 fieldavg <- fieldclean |> 
-  group_by(date, site, seagrass, dist_from_shore) |> 
+  group_by(date, site, substrate, dist_from_shore) |> 
   summarize(
     n        = n(), # counts the input rows, should be 3
     avg_temp = mean(temp, na.rm = TRUE),
@@ -322,68 +364,8 @@ fieldavg
 ```
 
 `fieldavg` should have an average metadata row for each sampling
-location (site x seagrass x dist_from_shore)
-
-- The `fieldavg$n` column should always be 3... indicating that three
-  samples from the same location were averaged
-
-- I notice some of them are 4 or 2 instead...
-
-- Let's check that by filtering for any that are not 3...
-
-```{r}
-fieldavg |> 
-  filter(n != 3)
-```
-
-::: callout-note
-OK... 6 of our samples don't group into the triplicate sample
-structure... They're all in the dist_from_shore 1 sampling location...
-And it looks like there is a sample labelled `grass` that should have
-been `none`... because the grass category has an n of 4 while the none
-category has an n of 2. Let's explore that...
-:::
-
-When I look at `fielddata` I found that Transects A, B, C should all be
-over seagrass, while transects D, E, F should all be over sediment. It
-seems like the first entry of Transect D is mislabelled with a 1,
-indicating a seagrass sample. It should be a 0. Let's fix it:
-
-```{r}
-fieldclean <- fieldclean |>
-  mutate(
-    seagrass = case_when(
-      transect == "D" ~ "none",
-      TRUE ~ seagrass
-    )
-  )
-```
-
-Now let's re-run the averaging step and search for any n that are not 3
-
-```{r}
-fieldavg <- fieldclean |> 
-  group_by(date, site, seagrass, dist_from_shore) |> 
-  summarize(
-    n        = n(), # counts the input rows, should be 3
-    avg_temp = mean(temp, na.rm = TRUE),
-    avg_ph   = mean(ph, na.rm = TRUE),
-    avg_sal  = mean(sal, na.rm = TRUE),
-    avg_par  = mean(par, na.rm = TRUE),
-    avg_do   = mean(do, na.rm = TRUE),
-    avg_ent  = mean(ent_count, na.rm = TRUE),
-    .groups = "drop"
-  )
-
-fieldavg |> filter(n !=3)
-fieldavg
-```
-
-::: callout-important
-Ok, that appears to have fixed it! IMPORTANT NOTE, this should be fixed
-for the Enterococcus linear models as well if that metadata is the same
-in the other analysis...
-:::
+location (site x seagrass x dist_from_shore) that we can match up with
+our eDNA samples.
 
 ::: callout-warning
 The `fieldavg` dataframe only has 36 rows... and I expected 60 (one for
@@ -436,7 +418,7 @@ ggplot(
     se = FALSE
   ) +
   facet_grid(
-    variable ~ site + date + seagrass,
+    variable ~ site + date + substrate,
     scales = "free_y"
   ) +
   labs(
@@ -451,7 +433,7 @@ dist_from_shore sampling spots (1, 20, 40, 60, 80, and 100 m from shore)
 
 ```{r predictions}
 prediction_grid <- fieldavg |>
-  dplyr::group_by(site, date, seagrass) |>
+  dplyr::group_by(site, date, substrate) |>
   dplyr::group_modify(\(data, key) {
     
     newdata <- tibble::tibble(
@@ -460,27 +442,27 @@ prediction_grid <- fieldavg |>
     
     newdata |>
       dplyr::mutate(
-        temp = predict(
+        temperature = predict(
           lm(avg_temp ~ dist_from_shore, data = data),
           newdata = newdata
         ),
-        ph = predict(
+        pH = predict(
           lm(avg_ph ~ dist_from_shore, data = data),
           newdata = newdata
         ),
-        sal = predict(
+        salinity = predict(
           lm(avg_sal ~ dist_from_shore, data = data),
           newdata = newdata
         ),
-        par = predict(
+        PAR = predict(
           lm(avg_par ~ dist_from_shore, data = data),
           newdata = newdata
         ),
-        do = predict(
+        dissolved_oxygen = predict(
           lm(avg_do ~ dist_from_shore, data = data),
           newdata = newdata
         ),
-        ent = predict(
+        enterococcus_count = predict(
           glm(
             avg_ent ~ dist_from_shore,
             data = data,
@@ -495,11 +477,48 @@ prediction_grid <- fieldavg |>
 ```
 
 ```{r metadatapred}
-metadatapred <- metadata |> 
-  left_join(prediction_grid, by = join_by(site, date, seagrass, dist_from_shore))
+prediction_metadata <- metadata |> 
+  left_join(prediction_grid, by = join_by(site, date, substrate, dist_from_shore))
 ```
 
-# 5 Inspect fastq.gz files
+### Join metadata to biosample attributes
+
+```{r bioattributes}
+bioattribute_metadata <- metadata |>
+  rename(sample_name = `sample-id`,
+         collection_date = date
+         ) |>
+  mutate(
+    organism = "seawater metagenome",
+    env_broad_scale = "estuarine biome",
+    env_local_scale = case_when(
+      substrate == "seagrass" ~ "shoreline | eelgrass meadow",
+      substrate == "bare" ~ "shoreline | bare substrate"
+    ),
+    env_medium = "estuarine water",
+    geo_loc_name = case_when(
+      site == "golden_gardens" ~ "USA: Puget Sound, Golden Gardens",
+      site == "alki" ~ "USA: Puget Sound, Alki Beach",
+      site == "smiths_cove" ~ "USA: Puget Sound, Smith's Cove"
+    ),
+    lat_lon = case_when(
+      site == "golden_gardens" ~ "47.690 N 122.4040 W",
+      site == "alki" ~ "47.584 N 122.401 W",
+      site == "smiths_cove" ~ "47.631 N 122.385 W"
+    ),
+    depth = 0
+  )
+```
+
+### Join bioattribute metadata and environmental covariates
+
+```{r ncbi_metadata}
+ncbi_metadata <- left_join(bioattribute_metadata, prediction_metadata)
+```
+
+# 6 SRA Metadata
+
+## Inspect fastq.gz files
 
 ```{r fastqlist, engine='bash'}
 ls ../input/fastq/
@@ -509,28 +528,32 @@ ls ../input/fastq/
 ls -1 ../input/fastq/*fastq.gz | wc -l
 ```
 
-We have 118 fastq.gz files... There should be an R1 and an R2 for each
+We have 120 fastq.gz files... There should be an R1 and an R2 for each
 sample.
 
 ```{r div2}
-118/2
+120/2
 ```
 
-So we have fastq files for 59 out of the 60 samples...
+So we should have fastq files for 60 out of the 60 samples!
 
-# 6 Generate checksums
+## Generate checksums
 
 Generate md5 for each fastq.gz and save it
 
 ```{r md5sum, engine='bash'}
+
+rm -f ../input/fastq/*.md5
+
 for file in ../input/fastq/*.fastq.gz; do
     md5sum "$file" > "${file}.md5"
 done
 ```
 
-# 7 Join all NCBI metadata
+## Join all NCBI metadata
 
-We need to match our fastq.gz filenames with the `metadata$sample-id`.
+We need to match our fastq.gz filenames with the
+ncbi-`metadata$sample_name`.
 
 Each filename follows the pattern `sample-id_S##_L001_R1/2.fastq.gz` and
 in `metadata` the `sample-id` column should match the `sample-id` prior
@@ -591,74 +614,18 @@ files and the checksum values for each R1 and R2 file.
 We can join these filepaths to the metadata and look for which sample-id
 is lacking fastq files!
 
-```{r metadatafastq}
-metadatafastq <- metadatapred |>
+```{r ncbi_metadata_fastq}
+ncbi_metadata_fastq <- ncbi_metadata |>
   left_join(fastq_lookup, by = "sample-id")
 
-metadatafastq |>
+ncbi_metadata_fastq |>
   filter(is.na(R1_filename) | is.na(R2_filename))
 ```
 
-::: callout-note
-OK so sample `8-25-sc-ng3` is missing fastq.gz files. If we can't locate
-the fastq files for this sample we will exclude this sample from the
-analysis.
-:::
+## Save out `biosample_metadata` as a tab delimited (.tsv) file
 
-We now need to add the required NCBI attributes to our `metadatafastq`
-file.
-
-```{r metadataNCBI}
-metadataNCBI <- metadatafastq |> 
-  rename(
-      sample_name = `sample-id`
-    ) |> 
-  mutate(
-    organism = "water metagenome",
-    collection_date = format(date, 
-                             "%d-%b-%Y"),
-    env_broad_scale = "estuarine biome", 
-    env_local_scale = case_when(
-      seagrass == "grass" ~ "shoreline|eelgrass meadow",
-      seagrass == "none"  ~ "shoreline|bare substrate"),
-    env_medium = "estuarine water",
-    geo_loc_name = case_when(
-      site == "alki" ~ "USA: Puget Sound, Alki Beach",
-      site == "golden_gardens" ~ "USA: Puget Sound, Golden Gardens",
-      site == "smiths_cove" ~ "USA: Puget Sound, Smith's Cove"
-    ),
-    lat_lon = case_when(
-      site == "alki" ~ "47.548 N 122.401 W", 
-      site == "golden_gardens" ~ "47.690 N 122.4040 W",
-      site == "smiths_cove" ~ "47.631 N 122.385 W"
-    ),
-    depth = 0
-  ) |> 
-  select(sample_name, 
-         organism, 
-         collection_date, 
-         env_broad_scale, 
-         env_local_scale,
-         env_medium,
-         geo_loc_name,
-         lat_lon,
-         depth,
-         `barcode-sequence`,
-         seagrass,
-         dist_from_shore,
-         site, 
-         temp, 
-         ph,
-         sal,
-         do,
-         par,
-         ent,
-         R1_filename,
-         R1_checksum_filename,
-         R1_checksum,
-         R2_filename,
-         R2_checksum_filename,
-         R2_checksum)
+```{r}
+write_tsv(ncbi_metadata_fastq, file="../input/metadata/ncbi_metadata.tsv")
 ```
 
 # 8 FTP File Upload
