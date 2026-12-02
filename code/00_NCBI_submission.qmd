@@ -76,7 +76,7 @@ secure file transfer protocol (sftp).
 
 - Relevance:
 
-  >  Environmental
+  > Environmental
 
 - Is your project part of an umbrella project which is already
   registered with NCBI?
